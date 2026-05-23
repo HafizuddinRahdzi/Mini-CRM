@@ -22,8 +22,8 @@
         <!-- Back Button -->
         <div class="mt-6">
             <a href="{{ route('employees.index') }}"
-               class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded shadow">
-               ← Back to List
+               class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium px-4 py-2 rounded shadow">
+               Back
             </a>
         </div>
     </div>

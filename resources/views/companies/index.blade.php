@@ -20,6 +20,7 @@
             <table class="min-w-full border border-gray-200 rounded-lg">
                 <thead class="bg-gray-200 text-gray-700">
                     <tr>
+                        <th class="px-4 py-2 text-left">#</th>
                         <th class="px-4 py-2 text-left">Name</th>
                         <th class="px-4 py-2 text-left">Email</th>
                         <th class="px-4 py-2 text-left">Logo</th>
@@ -30,6 +31,9 @@
                 <tbody class="divide-y divide-gray-200">
                     @foreach($companies as $company)
                     <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-2">
+                            {{ ($companies->currentPage() - 1) * $companies->perPage() + $loop->iteration }}
+                        </td>
                         <td class="px-4 py-2">{{ $company->name }}</td>
                         <td class="px-4 py-2">{{ $company->email }}</td>
                         <td class="px-4 py-2">
@@ -40,11 +44,11 @@
                         <td class="px-4 py-2">{{ $company->website }}</td>
                         <td class="px-4 py-2 space-x-2">
                             <a href="{{ route('companies.show', $company->id) }}"
-                               class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm shadow">
+                            class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm shadow">
                                 View
                             </a>
                             <a href="{{ route('companies.edit', $company->id) }}"
-                               class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm shadow">
+                            class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm shadow">
                                 Edit
                             </a>
                             <form action="{{ route('companies.destroy', $company->id) }}" method="POST" class="inline" 
