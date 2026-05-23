@@ -1,58 +1,151 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini-CRM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based admin panel to manage companies and their employees.  
+This project functions as a **Mini-CRM** with authentication, CRUD operations, API endpoints, and pagination.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
+- **Authentication**: Basic Laravel authentication for administrators (registration disabled).
+- **Database Seeds**: Creates initial admin user:
+  - Email: `admin@admin.com`
+  - Password: `password`
+- **CRUD Operations**:
+  - Companies: Create, Read, Update, Delete
+  - Employees: Create, Read, Update, Delete
+- **Companies Table**:
+  - Name (required), Email, Logo (min 100x100), Website
+- **Employees Table**:
+  - First Name (required), Last Name (required), Company (foreign key), Email, Phone
+- **Logo Storage**: Stored in `storage/app/public` and accessible publicly.
+- **Validation**: Request classes for validation.
+- **Pagination**: 10 entries per page for Companies and Employees.
+- **Resource Controllers**: Default methods (index, create, store, etc.).
+- **API Endpoint**:
+  - Returns a single company with its employees
+  - Includes `employee_count` attribute
+- **Testing**: API can be tested via Postman or similar tools.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Installation
 
-## Learning Laravel
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/Mini-CRM.git
+   cd Mini-CRM
+2. Install dependencies
+   ```bash
+   composer install
+   npm install && npm run dev
+3. Configure Environment
+   - Copy .env.example to .env
+   - Update database credentials
+4. Run migrations and seed
+   ```bash
+   php artisan migrate seed
+5. Link storage for logos
+   ```bash
+   php artisan storage:link
+6. Start the server
+   ```bash
+   php artisan serve
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+🔑 Default Admin Login
+- `Email: admin@admin.com`
+- `Password: password`
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+## API Endpoint
+- **GET /api/companies/{id}**
+- **Response**
+```json
+{
+  "data": {
+    "id": 1,
+    "name": "Xperts.my",
+    "email": "hello@xperts.my",
+    "website": "https://xperts.my/",
+    "employee_count": 2,
+    "employees": [
+      {
+        "id": 1,
+        "first_name": "Hafizuddin",
+        "last_name": "Rifdi",
+        "email": "hafizuddinrahdzi@gmail.com",
+        "phone": "0176942251"
+      },
+      {
+        "id": 2,
+        "first_name": "Ali",
+        "last_name": "Abu",
+        "email": "ali.abu@gmail.com",
+        "phone": "0125564423"
+      }
+    ]
+  }
+}
 ```
+- **API Response in Postman**
+<img width="1095" height="721" alt="image" src="https://github.com/user-attachments/assets/0b50968c-a27d-482b-8cb6-f639eb548b65" />
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 📸 Screenshots
+- **Login Page**
+<img width="661" height="570" alt="image" src="https://github.com/user-attachments/assets/2d20d45e-9f85-4550-be61-bc5d2243e669" />
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Company Page**
+<img width="1852" height="635" alt="image" src="https://github.com/user-attachments/assets/efe716e5-8ae3-4353-a524-c6fd76370e9c" />
 
-## Code of Conduct
+- **Create Company Page**
+<img width="716" height="658" alt="image" src="https://github.com/user-attachments/assets/01112e2a-4700-4c93-b176-05854a85ed79" />
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Read Company Page**
+<img width="1273" height="784" alt="image" src="https://github.com/user-attachments/assets/39cb2648-c90f-4a88-a52e-86ac3b7bfe88" />
 
-## Security Vulnerabilities
+- **Update Company Page**
+<img width="1202" height="843" alt="image" src="https://github.com/user-attachments/assets/710a4b3f-620d-4cdf-9122-1a5cba7d3a39" />
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- **Delete Company Page**
+<img width="751" height="398" alt="image" src="https://github.com/user-attachments/assets/96c78f03-144f-432a-822e-a5c14c47b27e" />
 
-## License
+- **Create Company Success Alert Message**
+<img width="1845" height="536" alt="image" src="https://github.com/user-attachments/assets/23409024-a91a-4d90-bf2f-12def48575eb" />
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Update Company Success Alert Message**
+<img width="1850" height="329" alt="image" src="https://github.com/user-attachments/assets/ced4c7a8-9fc9-41f6-a301-20629647d97d" />
+
+- **Delete Success Alert Message**
+<img width="1840" height="318" alt="image" src="https://github.com/user-attachments/assets/b6a13e99-f0d4-46c9-81b7-cdf135d124b4" />
+
+- **Pagination Company Page**
+<img width="1878" height="255" alt="image" src="https://github.com/user-attachments/assets/774ebed5-41ff-4d43-87a0-39c1803d9bee" />
+
+- **Employee Page**
+<img width="1845" height="394" alt="image" src="https://github.com/user-attachments/assets/b7017a1b-0f6f-4c15-9c64-0fab868ef5b9" />
+
+- **Create Employee Page**
+<img width="1217" height="824" alt="image" src="https://github.com/user-attachments/assets/22d8be99-7cf1-4989-80bb-b229cc03869e" />
+
+- **Read Employee Page**
+<img width="1235" height="690" alt="image" src="https://github.com/user-attachments/assets/0969d756-73d7-4b60-a201-fb132c9f9603" />
+
+- **Update Employee Page**
+<img width="1232" height="827" alt="image" src="https://github.com/user-attachments/assets/33071f28-baf8-4afd-8c9a-ad699f3040fa" />
+
+- **Delete Employee Page**
+<img width="622" height="223" alt="image" src="https://github.com/user-attachments/assets/39c14156-38bb-4326-b8be-8007fed97646" />
+
+- **Create Employee Success Alert Message**
+<img width="1866" height="259" alt="image" src="https://github.com/user-attachments/assets/2b781243-2581-459c-b94b-99797a2ab8f9" />
+
+- **Update Employee Success Alert Message**
+<img width="1867" height="259" alt="image" src="https://github.com/user-attachments/assets/433ff63d-c1d6-4a83-9760-a3355dde8a05" />
+
+- **Delete Employee Success Alert Message**
+<img width="1871" height="261" alt="image" src="https://github.com/user-attachments/assets/30e64b92-86cc-4045-8b04-142b8a24ed5f" />
+
+- **Pagination Employee Page**
+<img width="1871" height="131" alt="image" src="https://github.com/user-attachments/assets/5674811f-e941-4698-beb6-110c9b33152f" />
